@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wearable-simulator
+  labels:
+    app: wearable-simulator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wearable-simulator
+  template:
+    metadata:
+      labels:
+        app: wearable-simulator
+    spec:
+      containers:
+        - name: wearable-simulator
+          # replace with your dockerhub username before applying
+          image: YOUR_DOCKERHUB_USERNAME/wearable-simulator:latest
+          env:
+            # rpm-service Service DNS name, same namespace
+            - name: RPM_SERVICE_URL
+              value: "http://rpm-service:8080"
+            - name: PATIENT_ID
+              value: "patient-001"
+            - name: INTERVAL_SECONDS
+              value: "5"
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "16Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"

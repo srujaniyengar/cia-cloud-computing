@@ -1,0 +1,14 @@
+# threshold values, same defaults as the go code but explicit here
+# so we can tweak without rebuilding the image
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rpm-thresholds
+data:
+  HR_HIGH: "120"
+  HR_LOW: "50"
+  SPO2_LOW: "92"
+  TEMP_HIGH: "38.5"
+  BP_SYS_HIGH: "140"
+  BP_SYS_LOW: "90"
+  PORT: "8080"

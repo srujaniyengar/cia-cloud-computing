@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rpm-service
+  labels:
+    app: rpm-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rpm-service
+  template:
+    metadata:
+      labels:
+        app: rpm-service
+    spec:
+      containers:
+        - name: rpm-service
+          # replace with your dockerhub username before applying
+          image: YOUR_DOCKERHUB_USERNAME/rpm-service:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: rpm-thresholds
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"

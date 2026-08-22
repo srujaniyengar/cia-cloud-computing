@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  rpm-service:
+    build: ./rpm-service
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - HR_HIGH=120
+      - HR_LOW=50
+      - SPO2_LOW=92
+      - TEMP_HIGH=38.5
+      - BP_SYS_HIGH=140
+      - BP_SYS_LOW=90
+
+  wearable-simulator:
+    build: ./wearable-simulator
+    depends_on:
+      - rpm-service
+    environment:
+      - RPM_SERVICE_URL=http://rpm-service:8080
+      - PATIENT_ID=patient-001
+      - INTERVAL_SECONDS=5
